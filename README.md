@@ -60,3 +60,13 @@ http://localhost:3000
 - Projeto orientado a prototipacao de alto nivel para validacao de produto.
 - Estrutura pronta para evolucao incremental de seguranca, autenticacao e governanca de dados.
 - Experiencia visual otimizada para desktop operacional e consumo mobile.
+
+## ⚖️ Licença e Direitos de Uso
+
+Este projeto é um protótipo educacional e de portfólio desenvolvido exclusivamente para fins de demonstração técnica.
+
+O código-fonte estrutural (React, Next.js, animações) é de minha autoria intelectual.
+
+As marcas, logotipos (brasão) e identidade visual pertencem exclusivamente ao Governo do Estado de Mato Grosso.
+
+Este repositório não possui uma licença open-source. O uso, cópia ou distribuição de recursos governamentais aqui presentes por terceiros não é autorizado.
