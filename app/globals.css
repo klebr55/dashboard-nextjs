@@ -1,26 +1,64 @@
 @import "tailwindcss";
+@config "../tailwind.config.ts";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #020617;
+  --foreground: #dbe8f7;
+  --gov-blue: #11184b;
+  --surface-1: #0b162a;
+  --surface-2: #12233e;
+  --brand-cyan: #22d3ee;
+  --brand-cyan-soft: rgba(34, 211, 238, 0.16);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans:
+    "Uni Neue", Calibri, "Segoe UI", Candara, "Trebuchet MS", Arial, sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
+  margin: 0;
+  background-color: var(--background);
+  background-image:
+    radial-gradient(
+      circle at 12% 16%,
+      rgba(17, 24, 75, 0.38) 0%,
+      rgba(17, 24, 75, 0) 45%
+    ),
+    radial-gradient(
+      circle at 86% 8%,
+      rgba(17, 24, 75, 0.26) 0%,
+      rgba(17, 24, 75, 0) 40%
+    ),
+    linear-gradient(145deg, #020617 0%, #061228 45%, #020617 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(17, 24, 75, 0.18) 0,
+    rgba(17, 24, 75, 0.18) 1px,
+    transparent 1px,
+    transparent 80px
+  );
 }

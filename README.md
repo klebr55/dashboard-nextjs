@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portal de Inteligencia Fiscal - SEFAZ-MT (Prototipo)
 
-## Getting Started
+Aplicacao frontend de alto desempenho para visualizacao de inteligencia fiscal, desenvolvida em Next.js com foco em UI/UX premium, responsividade mobile-first e integracao de Business Intelligence via Power BI.
 
-First, run the development server:
+## Badges
+
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power_BI-Embedded-F2C811?logo=powerbi&logoColor=111111)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=111111)
+
+## Visao Geral 🧭
+
+Este projeto e um prototipo de Dashboard Governamental para a SEFAZ-MT, construido com abordagem **Mobile-First** e foco em acessibilidade, legibilidade e experiencia de uso em ambientes operacionais e executivos.
+
+A identidade visual segue diretrizes do manual do Governo de Mato Grosso, incluindo a cor institucional **Pantone 2758C** (`#11184B`, `gov-blue`), aplicando consistencia de marca em componentes, navegacao e estados visuais.
+
+## Features Principais ✨
+
+- Integracao com Power BI (Iframe responsivo com locale `pt-BR`).
+- UI responsiva Mobile-First (Bottom Bar no celular e Sidebar no desktop).
+- Animacoes de alta performance (stagger entry) com GSAP.
+- Fundo 3D leve e imersivo com Three.js (`@react-three/fiber`).
+- Componentizacao de UI de bloqueio (Mock de rotas e RBAC para DGA-8+).
+- Banner de conformidade (Disclaimer LGPD).
+
+## Arquitetura e Dados 🏛️
+
+Para fins de demonstracao do frontend, os dados dos cards de metricas sao fixos (hardcoded) e o painel utiliza um link publico do Power BI (Publish to Web).
+
+Mesmo assim, a arquitetura foi planejada para evolucao segura, com suporte futuro a:
+
+- Integracao com **Power BI REST API**.
+- Consumo de **APIs governamentais privadas**.
+- Aplicacao de **Row-Level Security (RLS)** e politicas de autorizacao por perfil.
+
+## Como Rodar Localmente 🚀
+
+1. Instale as dependencias:
+
+```bash
+npm install
+```
+
+2. Inicie o ambiente de desenvolvimento:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Acesse no navegador:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Observacoes 📌
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Projeto orientado a prototipacao de alto nivel para validacao de produto.
+- Estrutura pronta para evolucao incremental de seguranca, autenticacao e governanca de dados.
+- Experiencia visual otimizada para desktop operacional e consumo mobile.
