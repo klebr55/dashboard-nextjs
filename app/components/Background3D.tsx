@@ -4,12 +4,16 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
+type Background3DProps = {
+  themeMode?: "light" | "dark";
+};
+
 const hashNoise = (seed: number) => {
   const value = Math.sin(seed * 12.9898) * 43758.5453;
   return value - Math.floor(value);
 };
 
-function PointCloud() {
+function PointCloud({ color }: { color: string }) {
   const pointsRef = useRef<THREE.Points>(null);
 
   const positions = useMemo(() => {
@@ -43,7 +47,7 @@ function PointCloud() {
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
-        color="#22d3ee"
+        color={color}
         size={0.045}
         opacity={0.36}
         transparent
@@ -54,7 +58,13 @@ function PointCloud() {
   );
 }
 
-function MovingGrid() {
+function MovingGrid({
+  majorColor,
+  minorColor,
+}: {
+  majorColor: string;
+  minorColor: string;
+}) {
   const gridRef = useRef<THREE.GridHelper>(null);
 
   useFrame((state) => {
@@ -82,21 +92,30 @@ function MovingGrid() {
   return (
     <gridHelper
       ref={gridRef}
-      args={[60, 48, "#0ea5e9", "#082f49"]}
+      args={[60, 48, majorColor, minorColor]}
       position={[0, -5.4, -3]}
       rotation={[0.18, 0, 0]}
     />
   );
 }
 
-export default function Background3D() {
+export default function Background3D({
+  themeMode = "dark",
+}: Background3DProps) {
+  const isLight = themeMode === "light";
+  const bgColor = isLight ? "#f8fafc" : "#020617";
+  const fogColor = isLight ? "#dbe7f7" : "#020617";
+  const pointColor = isLight ? "#1e3a8a" : "#22d3ee";
+  const majorGridColor = isLight ? "#1e3a8a" : "#0ea5e9";
+  const minorGridColor = isLight ? "#93c5fd" : "#082f49";
+
   return (
     <div className="pointer-events-none fixed inset-0 z-0">
       <Canvas camera={{ position: [0, 0, 12], fov: 52 }} dpr={[1, 1.6]}>
-        <color attach="background" args={["#020617"]} />
-        <fog attach="fog" args={["#020617", 8, 34]} />
-        <PointCloud />
-        <MovingGrid />
+        <color attach="background" args={[bgColor]} />
+        <fog attach="fog" args={[fogColor, 8, 34]} />
+        <PointCloud color={pointColor} />
+        <MovingGrid majorColor={majorGridColor} minorColor={minorGridColor} />
       </Canvas>
     </div>
   );
